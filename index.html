@@ -1,0 +1,238 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three wishes for 2027</title>
+<meta name="claude:search" content="A New Year 2027 greeting page with three cards, one for each friend. Tap a card to swing its cover open and read the message while fireworks burst over a night sky. Includes a countdown to midnight.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600&family=Caveat:wght@500;700&display=swap">
+<style>
+/* Layout: night sky, headline and countdown, three greeting cards side by side (stacked on phones) */
+:root{color-scheme:dark;--sky:#141238;--sky2:#3a1f5c;--paper:#fff6ea;--ink:#2a1c45;--gold:#ffd27a;--text:#f6eefc;--soft:#c9bce6;
+--display:"Gloock",Georgia,serif;--body:"Figtree",system-ui,sans-serif;--hand:"Caveat",cursive}
+body{background:var(--sky);color:var(--text);font-family:var(--body);overflow-x:hidden}
+.bg{position:fixed;inset:0;background:radial-gradient(120% 80% at 50% 110%,#8a3a6b 0,var(--sky2) 35%,var(--sky) 75%);z-index:0}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+main{position:relative;z-index:1;max-width:1020px;margin:0 auto;padding-block:44px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));text-align:center}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(2.4rem,8vw,4.6rem);line-height:1.05;margin:0;text-wrap:balance}
+h1 span{color:var(--gold);text-shadow:0 0 28px #ffb34777}
+.sub{color:var(--soft);font-size:1.05rem;margin:14px 0 0}
+.count{display:inline-block;margin-top:18px;padding:8px 18px;border:1px solid #ffffff33;border-radius:99px;font-variant-numeric:tabular-nums;font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:44px}
+@media(max-width:760px){.cards{grid-template-columns:minmax(0,320px);justify-content:center}}
+.card{position:relative;height:430px;perspective:1400px;animation:float 6s ease-in-out infinite}
+.card:nth-child(2){animation-delay:-2s}.card:nth-child(3){animation-delay:-4s}
+@keyframes float{50%{transform:translateY(-10px)}}
+.card.open{animation-play-state:paused}
+.cover{position:absolute;inset:0;border-radius:140px 140px 18px 18px;box-sizing:border-box}
+.cover{width:100%;border:0;cursor:pointer;color:var(--ink);font-family:var(--body);-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:linear-gradient(165deg,var(--a),var(--b));transform-origin:left center;transition:transform .9s cubic-bezier(.6,0,.2,1),opacity .35s .55s,scale .3s,visibility 0s .9s;box-shadow:0 24px 50px #0007;backface-visibility:hidden}
+.cover::before{content:"";position:absolute;inset:12px;border:2px dotted #2a1c4566;border-radius:130px 130px 10px 10px}
+.cover svg{width:110px;height:110px}
+.name{font-family:var(--display);font-size:2.3rem;line-height:1.1;max-width:85%;overflow-wrap:anywhere}
+.hint{font-weight:600;font-size:.9rem}
+.open .cover{transform:rotateY(-110deg);opacity:0}
+.face{border-radius:50%;object-fit:cover;border:6px solid var(--paper);box-sizing:border-box;background:linear-gradient(165deg,var(--a),var(--b));display:grid;place-content:center;justify-items:center;color:var(--ink);font-weight:600}
+.face svg{width:45%;margin:auto}
+.cover .peek{position:absolute;inset:0;border-radius:inherit;overflow:hidden;opacity:0;transition:opacity .3s;pointer-events:none}
+.cover .peek .face{width:100%;height:100%;border-radius:inherit;align-content:center}
+.cover .peek .face svg{width:110px;height:110px}
+.cover.show{scale:1.05}
+.cover.show .peek{opacity:1}
+.peek b{position:absolute;left:0;right:0;bottom:0;padding:28px 8px 18px;font:400 1.6rem var(--display);color:#fff;background:linear-gradient(transparent,#000a)}
+.letter{position:relative;z-index:1;max-width:680px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.back{font:600 .95rem var(--body);color:var(--text);background:#ffffff14;border:1px solid #ffffff44;border-radius:99px;padding:9px 18px;cursor:pointer}
+.gate{display:grid;gap:12px;justify-items:center;text-align:center}
+.gate input{font:500 1.1rem var(--body);width:min(100%,280px);box-sizing:border-box;text-align:center;padding:11px 14px;border:1px solid #2a1c4566;border-radius:99px;background:#fff;color:var(--ink)}
+.gate button{font:600 1rem var(--body);background:var(--ink);color:var(--paper);border:0;border-radius:99px;padding:11px 26px;cursor:pointer}
+.gate p{margin:0;min-height:1.2em;color:#a3264f}
+.sheet{background:var(--paper);color:var(--ink);border-radius:24px;padding:36px clamp(20px,6vw,52px);margin-top:84px;box-shadow:0 30px 70px #0008;animation:rise .6s ease-out}
+.sheet .face{width:140px;height:140px;margin:-106px auto 18px}
+.sheet h2{font-family:var(--display);font-weight:400;font-size:clamp(1.8rem,6vw,2.6rem);text-align:center;margin:0 0 20px;overflow-wrap:anywhere}
+.msg{font-family:var(--hand);font-size:1.6rem;line-height:1.4;white-space:pre-line;overflow-wrap:anywhere;margin:0}
+.sign{font-family:var(--hand);font-weight:700;font-size:1.6rem;text-align:right;margin:24px 0 0}
+@keyframes rise{from{transform:translateY(30px)}}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.us{max-width:620px;margin:64px auto 0;padding:14px 14px 10px;background:var(--paper);color:var(--ink);border-radius:6px;rotate:-1.5deg;box-shadow:0 24px 60px #0008}
+.shot{aspect-ratio:3/2;display:grid;place-content:center;background:linear-gradient(160deg,#d9ccff,#ffd6a0);font-weight:600;overflow:hidden}
+.shot img{display:block;width:100%;height:auto}
+.shot.has{aspect-ratio:auto}
+.us figcaption{font:700 1.7rem var(--hand);padding-top:8px}
+@media(prefers-reduced-motion:reduce){.card,.sheet{animation:none}.cover,.cover .peek{transition:none}}
+.dock{position:fixed;left:50%;translate:-50% 0;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);z-index:5;display:flex;gap:8px;padding:8px;border-radius:99px;background:#1d1848e6;border:1px solid #ffffff33;box-shadow:0 12px 34px #0009}
+.dock button{display:flex;align-items:center;gap:8px;font:600 .95rem var(--body);color:var(--text);background:none;border:0;border-radius:99px;padding:11px 18px;cursor:pointer;white-space:nowrap}
+.dock button:hover{background:#ffffff1f}
+.dock button[aria-pressed="true"]{background:var(--gold);color:var(--ink)}
+.dock svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+main,.letter{padding-bottom:120px!important}
+.gallery{position:fixed;inset:0;z-index:6;overflow-y:auto;background:#0f0c2ef5;padding:calc(env(safe-area-inset-top,0px) + 20px) 16px 40px;text-align:center}
+.gallery h2{font:400 2rem var(--display);margin:14px 0 22px}
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;max-width:900px;margin:0 auto;align-items:center}
+.photos img{display:block;width:100%;box-sizing:border-box;border:8px solid var(--paper);border-radius:6px;transition:transform .25s ease,box-shadow .25s ease}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.photos img:hover{transform:translateY(-6px) scale(1.025);box-shadow:0 18px 38px #0009}}
+@media(prefers-reduced-motion:reduce){.photos img{transition:none}}
+</style>
+<div class="bg"></div><canvas id="sky"></canvas>
+<main>
+  <h1>Happy New Year <span>2027</span></h1>
+  <p class="sub">Three little wishes, one for each of you. Find your name. Hover or press and hold to peek, tap to open.</p>
+  <div class="count" id="count"></div>
+  <div class="cards" id="cards"></div>
+  <figure class="us"><div class="shot" id="us">Our group photo goes here</div><figcaption>Here's to another year of us ✨</figcaption></figure>
+</main>
+<section class="letter" id="letter" hidden>
+  <button class="back" id="back">← Back to cards</button>
+  <article class="sheet"><div id="photo"></div><h2></h2><form id="gate" class="gate">
+    <label for="code">This message is locked. Enter your secret passcode.</label>
+    <input id="code" type="password" autocomplete="off" autocapitalize="off" required>
+    <button type="submit" id="unlock">Unlock</button>
+    <p id="error" role="alert"></p>
+  </form><p class="msg" hidden></p><p class="sign" hidden></p></article>
+</section>
+<nav class="dock" aria-label="Music and photos">
+  <button id="music" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>Play music</span></button>
+  <button id="pics"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-9 9"/></svg><span>Gallery</span></button>
+</nav>
+<div class="gallery" id="gallery" role="dialog" aria-modal="true" aria-label="Photo gallery" hidden>
+  <button class="back" id="shut">← Close gallery</button><h2>Our memories</h2><div class="photos" id="photos"></div>
+</div>
+<script>
+/* ===== EDIT NAMES AND PHOTOS HERE =====
+   Messages are stored locked. Use lock-maker.html to turn a message and passcode into a "locked" value.
+   Demo passcodes: demo1, demo2, demo3. Replace all three before sending. */
+const SENDER = "Vishal";
+const GROUP_PHOTO = "assets/group-photo.jpeg";
+/* Extra gallery photos, e.g. ["assets/trip.jpg", "assets/college.jpg"]. The group photo is already included. */
+const GALLERY = [
+ "assets/gallery/grp-pic-1.jpeg",
+ "assets/gallery/grp-pic-2.jpeg",
+ "assets/gallery/grp-pic-3.jpeg",
+ "assets/gallery/grp-pic-4.jpeg",
+ "assets/gallery/grp-pic-5.jpeg",
+ "assets/gallery/grp-pic-6.jpeg",
+ "assets/gallery/grp-pic-8.jpeg"
+];
+/* Your song, e.g. "assets/song.mp3". Leave empty for the built-in chime tune. */
+const MUSIC = "assets/audio/birthday-gift.mp3";
+const FRIENDS = [
+ {name:"Manass", photo:"assets/friends/manas.jpg", a:"#ffd6a0", b:"#ff8f8f", art:"sun", signature:"By, Vishal",
+  locked:"1q2+AHQVNt6PnVyq5nPWCEimEALhELT382A/0XSpi/YXF5hNeZF8ykzeq8FdaywJ9KXVlFq7SMpOOM6BwBL30laxHNP31DniDszygl1l/xpLy6bPuA474MWyhaE8lrUWzh98WEY9kJSOcwC2xmiMZrgUBOUZQtn/VgWLnxjVI59JcChfy2IN15JaqnJnfzuESl6RH/v7nxmv9jrZ41Lf8iXAPGGA/r70Jt5j2LL+462TLGNxRfpM2KacW7dva3UZ6PFWMluPtM8AGc4wNuimMfP8J2Z9GelvQ9pTXF6nW+3uF9EccoyhFeDKxSEgd7loioB/T1iyLD/VUxHplie4HaMEN6gWl9b3kO8+LVzK2dzX7nIx8KD8DEXiFl3MRM9kl9ABzkqSirUSRMnasadmpXFmtF2ht9NmH87TpAEz6SvW6gGYHIPQRPq0ilEEV1OD3Msyspzb6FaBJk/AZJK52jt+uNWqTtrZSwixBYuAoR65KoLHN0lqQC9IHQHDr96e/vvS5rw3yAuYQtZ0iHdT9V7kfDJl7GQZ//Fw9FfCZVicDFId3T7d7UaW22tiznQQNlhL4a/UJj6DpFS+QM/TAVlZfwkNoYYYh3QbsQObCci9ELDyg3ERQy+VyQnHwz3AaxvpNw1se5rO6Sv9FaKisagCnAd2rrXu6v+F0Q2a9PcO/g+ARJPPJyEtJav6TJh6fkII5eTnOoK+UCdeRQ1zWDIo9wgDvlAMrbhkxh3y6Aauf+kCknnaOZLhcmIqqcC75A4WFYSbxfWyvZuC+ArS6GVKPD+HuzIf1DxnAdqacnJ2RK9mEuy6MsSx4o5gcPulbZlQ44drI2F5QXrDNAt8rJyDDbPBuYdsb3DhHMTQDzJPYdg2ENwP0fsejslXM3g+Cq05XtrxDZ9p11DCKHKh3Vdsh0KSobP+9mCQ/opm8CSQWcjseXuxqw3Si1GCLHLrT7lkL4fgQb+2FhQH8uwGLxfoIp6/6Wxb4XvM3cUmHuMc6Dozle1gYGTTEHtysQg1r5AAemxE5zL9yNWGtL4cgP5Sj73iWfFfWtnFf5+rQs1j9uDG69VSMxvhZH32xwJUlUyV4QIMXxKRz0qE6h7/tyUftJPYMFxRhqAhSHKRtD9hYXcKcrSadEVLiDnmZQZqLyJ780S1lxd8mBv3KGjlYyMJ58Fx5QD5Clrg5Zvc9ETaVvl/yQFTBOMxAnHQlS1zO9f8kZKLSFVvbAnSCdvYXv2TobxZ435i9UTLG1bZXgLJSljodoV9OCg2yRoFB5bS1Qb/liR+eVKoDpJb8jwh8zsAJTi625W/nb+HjCe+ZQcAgu1ry40xTFunyWiPuHqOWKF2pPDe9UkE3EycSzS3XEgZT2z2xy3wm6nIUxCtc585NKQF0SCedW5WD/6t9sA1+L7jD8xqPHwG97ZO55hBToqOE9OsyeMd6bBkHl/0Jfj+6V06ZSKUvBoHhhDrJpeJI++mdBVZ9omEXQ015WTKR48nSHCRtaXKe2qKMswL0WOsIZgsLUT/ZO6T41OZCZRn4TpmzvyHxFg25Co6cpgE5tfBthABkGjgSc1fc01Yb4Rb0PHcOqQg+OoobrPwMGoH4XTdWkuOlzEkE/7bPUmsRLZn5+98LFep2TzMDNsIY7xmkNWkM2Oe3O6iDkp5Rb937exPdIqRA5uCFjBqwJ2qEIcPulSXXni9n0e6sf0LuPHcW55qwfasiPYPUZKfmKZmWBVQY7G4iUt0l9j3w5WYxSO7PA81ETQcdjCN8+mygj7oBRMQqH93i1zMqvyEvFXHEVH6OcWToDAmIgvPOgmpVvZ/DrIzrEkh+4w/uJAIHi/rC5ZCft4hKj79Ts/I4KTdqUUKzW+l10LSJ9qs2fs="},
+ {name:"Giriii", photo:"assets/friends/giri.jpg", a:"#d9ccff", b:"#8fb8ff", art:"moon", signature:"By, Athreya",
+  locked:"S0uWI8jq2Ajx5CLHZmN9x9oiscu4ibpk0EbmlhAn8RYPM3wy/nUnbuWox/uHkS740xcaVr5Vuzf2JseKBmGL/XPgjNZWDmBZ2/9qg1e2Q1yIhJ63UpVaygnoqE1t3wD4USTrJr5BTNLa7uNF7/fWmMs4BrnIyY7erYmHcP+ZJYNcq4xxefPowTvrFCfyHqrjT2+QYJDWrnF1uY+1FIeBY8NlTTA5unDrVQ/T4MPXOd/2Vs+51guu1AXX6DLgqmH9LZiFB5TK6B5KAdxQH7HegjDd19t1AbZ/HM1nQmydZs2nj1qz+fRAAO5w2aWWbO8EriIppx3AI72pGmrzhYLAF26VPP52sQALYDoeK6Q+Wx8iBX5c5rhA/BsToxQ4zEVHki4iI0O67qRluP8ufevF0nor4CF5iA+OARR8PjTVkUqDhvc9zMQtayM9vtxj4uo21yXY/7+OCFu8miuNPEIVfTmQWx5SnDD0azaLjhAnOPUFDp+NqGCGpxhRuxUeqWeVBsQmKj4rGv+vLwV8/uAtIoPp/Xqe+CtYZtIQqkX02psYiuZrJ7QUGzN53NbqZIZDppUHij2baCeLdKHNMWRaDcR5Tl3oTgTRQZMG9Evoq7SJtp4ElcfBRQwNswksIXhwobClfrvbJe/ApepnfC4ghicS9iuDanelaOvjvZCmMtZNVL5FQuKs8MJjo0clVZYlUtHIwzjcVbLr7NkwSIZh0HzpipbQ/rBIN3tvFm8YZjJm789ho9KdDlQSI4io0CTHdwgVpc4DYIiKA0GfOO2sS6aeq3g0S7j7wo9xn0o6+wAspLSR2MPxUu50wHi8D+cCnAL5FPk7I86nwUDpM8bZ00UTzFCHLzlmfAoudT3R0wGH5du60qIshdHPcU7AlVdOaKRTaW3mbBQgnP2mKAgDh9orgGkua/CdzdXgzMNby4aYja0nUgcAHRYf44FNfJ+C8BA6uZ3CXt1J4ewHulT1AhLrWTuO5hcr6F4s9oWsiQB/SNmsWxK93js/8XpHPmyiiESUCWX+QZDs9Oa94N7c3hm0zEtGga6Sl0KxbpVwJKxYaHjOs+22uHbY2j+s95L3PZBfebhA3GsxKNGtdBfpHU0lixxB6uTuiiMDGeo7oFnmTClQNozh0q3+O3aE37iVEvwTXqLsMblbuasBla3fcBL2nHlrXk3fozJsdV3JQ5UvvAPW9ae42A563TkMSoDxJI/wVoMGgRHkm9Bk+5lgRRvZym9PjcKFT/mFJ88CW4YDGT2kx5OKpDI+e1uACnu9x6uODl6ta3PJj0gSAHWtE2El8tL4UWtdCIcBHmwnL3vYkeyFFPXwgHCE+PybtF5BJqGSmyI64j4MdaPC7hZQYyf/wJINtjX4QO1ZkycyU67GNgs0x29LHwK10y53KMpkP1NyIY2ltu5j7FQXFMeKFb94svyGUZiyZADekdKCEm1AsaZo6wlDCT/pLayNJHXzqfEo3756blaB97U8a7+dPS6tZwX/u68dRJW6oU2cS53H9SQ9oqov1WgEz0DX8TuA5jhCiqkHZ1mpkCLU8wMBfUVEC+VdxuNc23BKT0e7FLe/DbgREoo2ab6PjVBvoJDrBvLB8lwRRxcbdkZU8TTk0PL2B3ayP0j7mWCu6zlWpp7jDVUyXDusN9+VQwZxjfY98aPE6OY1wNr5/LQJEAm60BZ9vmJY2UgErs3HlaUiHsfmcQd2DJH5izkAm0RgzvkzcRv0dj4wpdeu0eZwvxKxPIEraco8UXiFQSmbu8BynjmOV9MjxFW9fUghJsGF8AvwAik="},
+ {name:"Rahmathh", photo:"assets/nisha.png", a:"#c4f5df", b:"#f7b6dc", art:"flower", signature:"With love, Athreya.",
+  locked:"VD9u0bhrmo9gCrEcCItpoMMnz/fxoyHZW3DEQJDDqL61mp5uOtuvrcxxwZSv+1ESWvD1CkJLedyzf3eP/pZo9bOY20T3L7vLRAPs8nw/I8Hr4NWDStkhSVQMW7uTWcEz4+feMMonHrCjzeDqPDsjO8Jp5Q8VsuvIkFDR5gfOeo0a1JhaDgOPiolP6yEKIGfRDE7PmEQa8FlCpYDgYi3TdgLgn0DdRcAMY2Hw8aD8QDvBbqW0hT23QIyADhcbM22Q2TjDVUE16WmAvRoV+wAjJFu6uUSbe6mSUvJ+9dXs2r3UB2JMd2E7gf6o5W3zfYDdkbeSsbPNG+6ygKIzLIvk4TjfVEDQiwFr56PJuWjg5c8zR0Cj8rlbwKS31V6y/CiBpCVpIt+LjMUUl91GxF4CEF0nS/B1l+QZB94B/6W0BSCJQVsIbKSZrLNa+C71VVYV8hCO87LadXpNQ+nWm3itGw0FyZeVtUkzPRKgtYD0ZD8zi0jtIPzkneVml/tB7ddG+JYzXzW9scicPmQX7O8lEw7oYQ0Olo391f8m5bm0V4vbrTRXQj3AroweeFDrfPZ/MFAmRsVz1BEoanLwCchTpgcw1lLBfIMUfHpr+UZOQgbsTpQj4U0an1/+GLHKUAi8dXcN51+/C+VRaBmcLeyiCudG8Cuzg+V3VSCrpl8k3KR0SEGl7NT9/A2jYUI55TGvYoXwEBSdC12usYzbR/w2s6gGC0WdjmubKW1AIpgZ9e3ROT+arYdQ/VFsvyZYgJe0LNJH+woxVzT/T1ONAJNKZT9TJX+3aPDcA2JdGA9SqMBDiiM4ntQjNTr6Ct3lbzTwX9UZkdaXRxilkJuEBBhsLbLWPb04cxPleOe3BxacwLzQYq74dR2Fc9G7HlK7Umkg35OnmQ9XcivjRY86xMqlQVuH1QItAtgencHReLBjkiAHO9EAN/Nc/rLfb9v/nWOxsfACflCH+7AvOSs+Yp2edPjbtFdmAFlfwWsKWgWknfkXaYVziqt/gbb61m20BU8sJ6kvVYrg7V2EgBnioZPZHsv5VCWHjd3cHh+eDHWfVFMHJZ1LzXQnWs2HUQh3H8G/7l6jFZwls7gDnc2Y2zORpB7kyHvOBGbh8/vYl6YGPZm87Koz"}
+];
+const ring=(n,f)=>Array.from({length:n},(_,i)=>f(i*360/n)).join("");
+const ART={
+ sun:`<circle cx="50" cy="50" r="20" fill="#fff6ea"/>${ring(12,d=>`<rect x="47.5" y="8" width="5" height="16" rx="2.5" fill="#fff6ea" transform="rotate(${d} 50 50)"/>`)}`,
+ moon:`<path d="M62 14a38 38 0 1 0 24 56A30 30 0 0 1 62 14z" fill="#fff6ea"/><circle cx="76" cy="26" r="4" fill="#fff6ea"/><circle cx="88" cy="45" r="2.5" fill="#fff6ea"/>`,
+ flower:`${ring(8,d=>`<ellipse cx="50" cy="27" rx="10" ry="21" fill="#fff6ea" opacity=".92" transform="rotate(${d} 50 50)"/>`)}<circle cx="50" cy="50" r="12" fill="#ffd27a"/>`
+};
+const $=id=>document.getElementById(id);
+const box=$("cards"), letter=$("letter"), main=document.querySelector("main");
+function face(f){
+  const el=document.createElement(f.photo?"img":"div"); el.className="face";
+  el.style.setProperty("--a",f.a); el.style.setProperty("--b",f.b);
+  if(f.photo){el.src=f.photo;el.alt=f.name;}
+  else el.innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true">${ART[f.art]}</svg><span>Photo here</span>`;
+  return el;
+}
+const covers=FRIENDS.map((f,i)=>{
+  const el=document.createElement("article"); el.className="card";
+  el.innerHTML=`<button class="cover" style="--a:${f.a};--b:${f.b}"><svg viewBox="0 0 100 100" aria-hidden="true">${ART[f.art]}</svg><span class="name"></span><span class="hint">Tap to open</span><span class="peek" aria-hidden="true"><b></b></span></button>`;
+  el.querySelector(".name").textContent=f.name;
+  el.querySelector(".peek").prepend(face(f)); el.querySelector(".peek b").textContent=f.name;
+  const cover=el.firstElementChild; let timer, held=false;
+  const show=on=>cover.classList.toggle("show",on);
+  cover.onpointerenter=e=>{if(e.pointerType==="mouse")show(true)};
+  cover.onpointerdown=e=>{held=false;if(e.pointerType!=="mouse")timer=setTimeout(()=>{held=true;show(true)},400)};
+  cover.onpointerleave=cover.onpointercancel=()=>{clearTimeout(timer);show(false)};
+  cover.onpointerup=e=>{clearTimeout(timer);if(e.pointerType!=="mouse")show(false)};
+  cover.oncontextmenu=e=>e.preventDefault();
+  cover.onclick=()=>{if(held){held=false;return;}show(false);el.classList.add("open");
+    setTimeout(()=>{location.hash="friend-"+(i+1)},still?0:600)};
+  box.appendChild(el); return cover;
+});
+if(GROUP_PHOTO){const im=new Image();im.src=GROUP_PHOTO;im.alt="All of us together";$("us").classList.add("has");$("us").replaceChildren(im);}
+async function keyFor(code,salt){
+  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(code.trim().toLowerCase()),"PBKDF2",false,["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:600000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+}
+async function openText(locked,code){
+  const b=Uint8Array.from(atob(locked),c=>c.charCodeAt(0));
+  const key=await keyFor(code,b.slice(0,16));
+  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(16,28)},key,b.slice(28)));
+}
+function party(f){[0,300,600].forEach((t,k)=>setTimeout(()=>burst(innerWidth*[.5,.15,.85][k],innerHeight*[.15,.3,.25][k],[f.a,f.b,"#ffd27a"][k]),t));}
+const msg=letter.querySelector(".msg"), sign=letter.querySelector(".sign"), gate=$("gate");
+let current=null;
+gate.onsubmit=async e=>{
+  e.preventDefault();
+  const f=current; $("error").textContent=""; $("unlock").disabled=true; $("unlock").textContent="Unlocking…";
+  try{
+    const text=await openText(f.locked,$("code").value);
+    if(f===current){msg.textContent=text;sign.textContent=f.signature||"With love, "+SENDER;gate.hidden=true;msg.hidden=sign.hidden=false;party(f);}
+  }catch(err){$("error").textContent="That passcode didn't open it. Try again.";}
+  $("unlock").disabled=false; $("unlock").textContent="Unlock";
+};
+let last=-1;
+function route(){
+  const m=location.hash.match(/^#friend-(\d)$/), i=m?m[1]-1:-1, f=FRIENDS[i];
+  main.hidden=!!f; letter.hidden=!f;
+  document.querySelectorAll(".card").forEach(c=>c.classList.remove("open"));
+  scrollTo(0,0);
+  current=f||null; msg.textContent=""; msg.hidden=sign.hidden=true; gate.hidden=false; gate.reset(); $("error").textContent="";
+  if(f){
+    last=i; $("photo").replaceChildren(face(f));
+    letter.querySelector("h2").textContent="Dear "+f.name+",";
+    $("back").focus({preventScroll:true});
+  } else if(last>=0) covers[last].focus({preventScroll:true});
+}
+$("back").onclick=()=>{location.hash=""};
+addEventListener("hashchange",route);
+const cv=document.getElementById("sky"), ctx=cv.getContext("2d");
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W,H,stars=[],sparks=[];
+function size(){const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
+  stars=Array.from({length:90},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.3,p:Math.random()*6}));}
+addEventListener("resize",size); size();
+function burst(x,y,c){if(still)return;for(let i=0;i<70;i++){const a=Math.random()*6.283,s=Math.random()*3.6+1;
+  sparks.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c});}}
+function draw(t){ctx.clearRect(0,0,W,H);
+  for(const s of stars){ctx.globalAlpha=still?.6:.35+.4*Math.abs(Math.sin(t/900+s.p));ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,7);ctx.fill();}
+  sparks=sparks.filter(p=>p.l>0);
+  for(const p of sparks){p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.vx*=.98;p.l-=.014;ctx.globalAlpha=Math.max(p.l,0);ctx.strokeStyle=p.c;ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-p.vx*3,p.y-p.vy*3);ctx.stroke();}
+  ctx.globalAlpha=1; if(!still)requestAnimationFrame(draw);}
+requestAnimationFrame(draw);
+route();
+
+/* music: your song if one is added, otherwise a soft built-in chime tune */
+let playing=false, song=null, audio=null, chime=null, step=0;
+function note(){
+  const n=[523,659,784,988,880,784,659,587,523,659,880,1047,988,784,659,587][step++%16];
+  const o=audio.createOscillator(), g=audio.createGain(), t=audio.currentTime;
+  o.type="sine"; o.frequency.value=n; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.12,t+.02); g.gain.exponentialRampToValueAtTime(.001,t+1.4);
+  o.connect(g).connect(audio.destination); o.start(t); o.stop(t+1.5);
+}
+function setMusic(on){
+  playing=on; $("music").setAttribute("aria-pressed",on); $("music").querySelector("span").textContent=on?"Pause music":"Play music";
+  clearInterval(chime);
+  if(MUSIC){ song=song||Object.assign(new Audio(MUSIC),{loop:true}); if(on)song.play().catch(()=>setMusic(false)); else song.pause(); }
+  else if(on){ audio=audio||new (window.AudioContext||window.webkitAudioContext)(); audio.resume(); note(); chime=setInterval(note,480); }
+}
+$("music").onclick=()=>setMusic(!playing);
+
+/* gallery */
+[GROUP_PHOTO,...GALLERY].filter(Boolean).forEach((src,i)=>{const im=new Image();im.src=src;im.alt="Memory "+(i+1);$("photos").appendChild(im)});
+if(!$("photos").children.length)$("photos").textContent="Photos will appear here.";
+const openGallery=on=>{$("gallery").hidden=!on;document.body.style.overflow=on?"hidden":"";$(on?"shut":"pics").focus({preventScroll:true})};
+$("pics").onclick=()=>openGallery(true);
+$("shut").onclick=()=>openGallery(false);
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("gallery").hidden)openGallery(false)});
+if(!still)setInterval(()=>{if(!document.hidden)burst(Math.random()*W,Math.random()*H*.35+40,["#ffd27a","#ff9ecb","#9fd8ff"][Math.random()*3|0])},3200);
+
+const target=new Date(2027,0,1).getTime(), out=document.getElementById("count");
+function tick(){let s=Math.floor((target-Date.now())/1000);
+  if(s<=0){out.textContent="🎆 It's 2027! Happy New Year!";return;}
+  const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);
+  out.textContent=`${d}d ${h}h ${m}m ${s%60}s until midnight`;}
+tick(); setInterval(tick,1000);
+</script>
